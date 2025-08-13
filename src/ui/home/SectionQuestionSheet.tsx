@@ -1,16 +1,9 @@
-import { useState, useRef, useEffect, useContext, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 
 import QuestionText from "./QuestionText";
-
-import {
-  questionlist as list /* , listBackgrounds */,
-} from "../../data/questionlist";
+import { questionlist as list } from "../../data/questionlist";
 import type { TQuestion } from "../../data/questionlist";
-// import BigButton from "./BigButton";
-// import QuestionText from "./QuestionText";
-// import QuestionPict from "./QuestionPict";
-///////////// import BackgroundContext from "../../context/BackgroundContext";
 
 const optionSelectedlist: number[] = Array(list.length).fill(-1);
 
@@ -113,7 +106,7 @@ function ShareSocial() {
   return (
     <>
       <a
-        href="https://www.facebook.com/sharer/sharer.php?u=https://limsimi2.vercel.app"
+        href="https://www.facebook.com/sharer/sharer.php?u=https://ninjamart.vercel.app"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -129,7 +122,7 @@ function ShareSocial() {
       </a>
       {isMobile ? (
         <a
-          href="whatsapp://send?text=https://limsimi2.vercel.app"
+          href="whatsapp://send?text=https://ninjamart.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -145,7 +138,7 @@ function ShareSocial() {
         </a>
       ) : (
         <a
-          href="https://web.whatsapp.com/send?text=https://limsimi2.vercel.app"
+          href="https://web.whatsapp.com/send?text=https://ninjamart.vercel.app"
           data-action="share/whatsapp/share"
           target="_blank"
           rel="noopener noreferrer"
@@ -299,18 +292,7 @@ function QuestionOptionsReadonly({
               __html: option,
             }}
           ></span>
-          {/* <img
-            src="/images/star.svg"
-            alt="this the correct answer"
-            width={25}
-            height={25}
-            loading="eager"
-            className={`w-[1rem] h-[1rem] absolute -translate-x-[100%] ${
-              index === question.answerAt ? "block" : "hidden"
-            }`}
-          /> */}
           <span className="absolute -translate-x-[100%]">
-            {/* absolute -translate-x-[100%] */}
             {`${
               myAnswer !== index
                 ? ""
@@ -330,8 +312,6 @@ export default function SectionQuestionSheet() {
 
   const totalScore = useRef(0);
   const isViewSubmittedAnswers = useRef(false);
-
-  /////////////  const { setBackground } = useContext(BackgroundContext);
 
   const onOptionSelected = useMemo(() => {
     return function (questionNum: number, option: number) {
@@ -359,19 +339,6 @@ export default function SectionQuestionSheet() {
     setIdx(0);
   }
 
-  // useEffect(() => {
-  //   if (list.length) {
-  //     if (idx < list.length) {
-  //       if (listBackgrounds[idx]) {
-  //         setBackground(listBackgrounds[idx]);
-  //       }
-  //     } else {
-  //       setBackground("bg-[url(/exams-over.jpg)]");
-  //     }
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [idx]);
-
   if (list.length && idx === list.length) {
     // last question has been answered
     totalScore.current = computeTotalScore();
@@ -381,11 +348,6 @@ export default function SectionQuestionSheet() {
     <>
       {!!list.length && !!(idx < list.length) ? (
         <>
-          {/* <div className="fixed left-0 pl-6 -translate-y-8 text-xl">
-          <span className="p-[4px] text-white bg-black">
-            Q{idx + 1}/{list.length}
-          </span>
-        </div> */}
           {/* <span className="absolute top-0 left-0 translate-y-[0%] font-bold text-sm text-white bg-black mt-[3px] p-[2px] rounded-lg">
             q{idx + 1} / {list.length}
           </span> */}
@@ -398,7 +360,6 @@ export default function SectionQuestionSheet() {
             layout="fixed"
             sizes="(min-width: 1px) 64px"
             className="absolute top-0 left-0"
-            // rounded-lg
           />
           <div
             className={`${
@@ -413,7 +374,6 @@ export default function SectionQuestionSheet() {
               height={25}
               loading="eager"
               role="button"
-              // style={{ outline: "1px solid green" }}
               onClick={() => setIdx((prev) => prev - 1)}
             />
           </div>
@@ -430,28 +390,14 @@ export default function SectionQuestionSheet() {
               height={30}
               loading="eager"
               role="button"
-              // style={{ outline: "1px solid green" }}
               onClick={() => setIdx((prev) => prev + 1)}
             />
           </div>
           <div
-            //// className="w-[15rem] mx-auto"
-            // className={`${list[idx].imgWidthTailwind} mx-auto`}
-            //// style={{ outline: "2px solid yellow" }}
             style={{ display: "block", width: 240, height: 168 }}
-            // w-[15rem] 240px
+            // w-[15rem] -> 240px
             className="mx-auto"
           >
-            {}
-            {/* <img
-              src={list[idx].img}
-              alt={list[idx].alt}
-              width={0}
-              height={0}
-              loading="eager"
-              // className="w-full h-auto bg-blue-100"
-              className="w-full h-auto"
-            /> */}
             <Image
               src={list[idx].img}
               alt={list[idx].alt}
@@ -462,44 +408,10 @@ export default function SectionQuestionSheet() {
               sizes="(min-width: 1px) 240px"
             />
           </div>
-          {/* <div className="flex flex-col items-center h-full bg-amber-500"> */}
           <QuestionText className="mx-auto box-content w-[15rem] px-6 py-3 my-4">
             <span dangerouslySetInnerHTML={{ __html: list[idx].question }} />
           </QuestionText>
           <div className="flex flex-col gap-3">
-            {/* <h1
-              className="h2"
-              dangerouslySetInnerHTML={{
-                __html: list[idx].title,
-              }}
-            /> */}
-            {/* <div
-              className="mt-4 mb-8 rounded-lg overflow-hidden"
-              style={{ outline: "2px solid yellow" }}
-            >
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={list[idx].img}
-                alt={list[idx].alt}
-                width={0}
-                height={0}
-                loading="eager"
-                className="w-full h-auto bg-blue-100"
-              />
-            </div> */}
-            {/* <QuestionPict src={list[idx].img} alt={list[idx].alt} /> */}
-            {/* <QuestionText
-              className="py-6"
-              dangerouslySetInnerHTML={{
-                __html: list[idx].question,
-              }}
-            /> */}
-            {/* <p
-              className="bg-green-100"
-              dangerouslySetInnerHTML={{
-                __html: list[idx].question,
-              }}
-            /> */}
             {!!list[idx].options.length &&
               (!isViewSubmittedAnswers.current ? (
                 <QuestionOptions
@@ -516,65 +428,6 @@ export default function SectionQuestionSheet() {
                   optionSelected={optionSelectedlist[idx]}
                 />
               ))}
-            {/* {!!list[idx].options.length && (
-              <QuestionOptions
-                questionNum={idx}
-                question={list[idx]}
-                optionSelected={optionSelectedlist[idx]}
-                onOptionChange={onOptionSelected}
-              />
-            )} */}
-            {/* {!!list[idx].options.length &&
-              list[idx].options.map((option, index) =>
-                !isViewSubmittedAnswers.current ? (
-                  <button
-                    key={`${list[idx].id + index}`}
-                    className="text-lg bg-white flex items-center rounded-full"
-                    onClick={() => onOptionSelected(idx, index)}
-                  >
-                    <div className="flex items-center justify-center w-[1.5rem] h-[1.5rem] m-[4px] rounded-full bg-[#b6d5c3]">
-                      <div className="flex items-center justify-center w-[1rem] h-[1rem] font-extrabold rounded-full bg-[#b6d5c3]">
-                        {index === 0
-                          ? "A"
-                          : index === 1
-                          ? "B"
-                          : index === 2
-                          ? "C"
-                          : index === 3
-                          ? "D"
-                          : index === 4
-                          ? "E"
-                          : index === 5
-                          ? "F"
-                          : "G"}
-                      </div>
-                    </div>
-                    <span
-                      className="grow text-left font-bold p-1 pr-2 text-wrap"
-                      dangerouslySetInnerHTML={{
-                        __html: option,
-                      }}
-                    ></span>
-                  </button>
-                ) : (
-                  <button
-                    key={`${list[idx].id + index}`}
-                    className="text-lg bg-gray-300 rounded-lg cursor-not-allowed"
-                    disabled
-                  >
-                    <span
-                      className={`text-wrap text-3xl ${
-                        index === list[idx].answerAt ? "underline" : ""
-                      } ${
-                        index === optionSelectedlist[idx] ? "bg-blue-400" : ""
-                      } cursor-not-allowed`}
-                      dangerouslySetInnerHTML={{
-                        __html: option,
-                      }}
-                    ></span>
-                  </button>
-                )
-              )} */}
           </div>
         </>
       ) : list.length === 0 ? null : (
@@ -582,7 +435,6 @@ export default function SectionQuestionSheet() {
           {/* <h1>Max Score: {MAX_SCORE}</h1>
           <h2 className="">Your Score: {totalScore.current}</h2> */}
           <GradeResult score={totalScore.current} />
-          {/* <button onClick={onViewSubmittedAnswers}>ViewSubmittedAnswers</button> */}
           <div className="flex justify-between mt-3 rounded-full bg-[rgba(0,0,0,.16)]">
             <Image
               src="/images/Button-Semak_1@3x.png"
@@ -595,24 +447,13 @@ export default function SectionQuestionSheet() {
               role="button"
               onClick={onViewSubmittedAnswers}
             />
-            {/* {totalScore.current < MAX_SCORE ? (
-            <button className="" onClick={onRetakeQuiz}>
-              Retake Quiz
-            </button>
-          ) : null} */}
-            {/* <button className="" onClick={onRetakeQuiz}>
-            Retake Quiz
-          </button> */}
             {/* <button
-            className="w-[12rem] text-xl font-bold text-[#f06a69] bg-[#fcf8f5] shadow-[0_8px_8px_rgba(0,0,0,0.25)] self-center px-5 py-3 mt-5 rounded-full"
-            onClick={onRetakeQuiz}
-          >
-            Retake Quiz
-          </button> */}
-            {/* <div className="flex justify-end"> */}
+              className="w-[12rem] text-xl font-bold text-[#f06a69] bg-[#fcf8f5] shadow-[0_8px_8px_rgba(0,0,0,0.25)] self-center px-5 py-3 mt-5 rounded-full"
+              onClick={onRetakeQuiz}
+            >
+              Retake Quiz
+            </button> */}
             <ShareSocial />
-            {/* </div> */}
-            {/* <div>{optionSelectedlist}</div> */}
           </div>
         </>
       )}

@@ -37,9 +37,9 @@ export default function RootLayout({
         />
         <meta
           property="og:image"
-          content="https://limsimi2.vercel.app/images/Visual-WS-100.jpg"
+          content="https://ninjamart.vercel.app/images/Visual-WS-100.jpg"
         />
-        <meta property="og:url" content="https://limsimi2.vercel.app/" />
+        <meta property="og:url" content="https://ninjamart.vercel.app/" />
       </head>
       <body
         className="h-full bg-[url(/images/Background@3x.png)]"
@@ -47,22 +47,9 @@ export default function RootLayout({
           fontFamily: `${inter.style.fontFamily}`,
         }}
       >
-        <div
-          // style={{ background: "rgba(0,255,0,.25)" }}
-          className="w-[24rem] max-w-[24rem] h-full mx-auto relative"
-        >
+        <div className="w-[24rem] max-w-[24rem] h-full mx-auto relative">
           {children}
           <footer className="fixed bottom-0 w-[24rem] -z-1">
-            {/* footer bg-amber-100 */}
-            {/* <img
-              src="/images/ninjamart-van-on-road.png"
-              alt="ninjamart van on road"
-              width={0}
-              height={0}
-              loading="eager"
-              className="w-full h-auto"
-              // style={{ outline: "1px solid blue" }}
-            /> */}
             <div style={{ display: "block", width: 384, height: 194 }}>
               <Image
                 src="/images/ninjamart-van-on-road.png"

@@ -9,47 +9,6 @@ export type TQuestion = {
   alt: string;
 };
 
-// SectionQuestionSheet
-//
-// <div
-// className="w-[15rem] mx-auto"
-// style={{ outline: "2px solid yellow" }}
-// >
-// {/* eslint-disable-next-line @next/next/no-img-element */}
-// <img
-//   src={list[idx].img}
-//   alt={list[idx].alt}
-//   width={0}
-//   height={0}
-//   loading="eager"
-//   className="w-full h-auto bg-blue-100"
-// />
-// </div>
-//
-// w-[14rem] eyeglass candy
-// w-[14rem] coki coki
-// w-[16rem] super ring
-// w-[14rem] julie
-// w-[14rem] yupi burger
-// w-[13rem] gem biskit
-// w-[10rem] hawthorne
-// w-[14rem] oreo
-// w-[15rem] bika
-// w-[15rem] miao miao sotong
-
-export const listBackgrounds: string[] = [
-  "bg-[url(/eyeglass-candy.jpg)]",
-  "bg-[url(/chokichoki.webp)]",
-  "bg-[url(/super-ring.jpg)]",
-  "bg-[url(/julie.jpg)]",
-  "bg-[url(/burger.svg)]",
-  "bg-[url(/biscuit-svgrepo-com.svg)]",
-  "bg-[url(/haw-flakes.jpg)]",
-  "bg-[url(/oreo-biscuit-svgrepo-com.svg)]",
-  "bg-[url(/bika-keropok.jpeg)]",
-  "bg-[url(/miaomiaosotong.png)]",
-];
-
 export const questionlist: TQuestion[] = [
   {
     id: 1,

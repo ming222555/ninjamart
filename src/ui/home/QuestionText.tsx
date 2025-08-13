@@ -21,7 +21,6 @@ export default function QuestionText(props: ComponentPropsWithRef<"p">) {
       <img
         src="/images/question_mark.png"
         alt="question mark"
-        // w-[3.6rem]
         width={57.6}
         height={86}
         loading="eager"
